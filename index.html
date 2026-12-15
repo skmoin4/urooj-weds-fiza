@@ -186,6 +186,43 @@ section:not(.vis) *{animation-play-state:paused!important}
 #music svg{width:20px;height:20px}
 .petal{position:fixed;top:-30px;z-index:60;pointer-events:none;opacity:0;animation:fall var(--t) linear var(--dl) forwards}
 @keyframes fall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(var(--x1),28vh,0) rotate(160deg)}50%{transform:translate3d(var(--x2),56vh,0) rotate(300deg)}75%{transform:translate3d(var(--x1),84vh,0) rotate(460deg)}100%{opacity:.9;transform:translate3d(var(--x2),112vh,0) rotate(620deg)}}
+/* ---------- ✨ premium effects ---------- */
+#spark{position:fixed;inset:0;z-index:55;width:100%;height:100%;pointer-events:none}
+#sky{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+#rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;opacity:.22;transform:scale(.55);transition:opacity 1.2s ease .5s,transform 2.4s cubic-bezier(.2,.7,.2,1) .5s;pointer-events:none}
+#rays i{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(214,168,69,.55) 0 4deg,transparent 4deg 13deg);-webkit-mask:radial-gradient(circle,#000 3%,transparent 58%);mask:radial-gradient(circle,#000 3%,transparent 58%);animation:spin 50s linear infinite}
+#scene.lit #rays{opacity:1;transform:scale(1.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.e-glow{position:absolute;left:50%;top:38%;width:24px;height:24px;margin:-12px;border-radius:50%;z-index:1;background:radial-gradient(circle,#fffbe8,rgba(240,206,120,.75) 35%,rgba(232,200,119,0) 70%);opacity:0;transition:transform 1.8s ease-out .55s,opacity 1s .55s;pointer-events:none}
+#env.open .e-glow{transform:scale(20);opacity:1}
+.e-seal{overflow:hidden}
+.e-seal:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%) 0 0/260% 100%;animation:gloss 3.2s ease-in-out infinite}
+@keyframes gloss{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+.lantern svg{animation:lglow 3.2s ease-in-out infinite}
+.lantern:nth-of-type(2n) svg{animation-delay:-1.4s}
+@keyframes lglow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,200,90,.45))}50%{filter:drop-shadow(0 0 11px rgba(255,212,110,.95))}}
+.medal{animation:mglow 4s ease-in-out infinite}
+@keyframes mglow{50%{filter:drop-shadow(0 2px 6px #000b) drop-shadow(0 0 16px rgba(255,214,120,.75))}}
+.name.glint span{animation:glint 5.5s ease-in-out infinite;animation-delay:calc(var(--i) * 70ms)}
+@keyframes glint{0%,14%,100%{color:#f8e9d0}7%{color:#fffaf0;text-shadow:0 0 10px #ffd98a,0 0 24px #e8c877,0 2px 12px #000a}}
+.amp{animation:ampg 3.4s ease-in-out infinite}
+@keyframes ampg{50%{text-shadow:0 0 14px rgba(255,214,120,.9),0 2px 8px #0009}}
+.kicker{transition:opacity 1s,transform 1s,filter 1s,letter-spacing 1.6s cubic-bezier(.2,.7,.2,1)}
+.kicker.reveal:not(.in){letter-spacing:.7em}
+h2.title:after{content:"";display:block;width:120px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .35s}
+h2.title.in:after{transform:scaleX(1)}
+.vcard .ar .vw{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(5px);transition:opacity .8s,transform .8s,filter .8s,text-shadow 1.2s;transition-delay:calc(var(--i) * 130ms + .5s)}
+#verse.on .vcard .ar .vw{opacity:1;transform:none;filter:none;text-shadow:0 0 18px rgba(232,200,119,.55)}
+.vcard .en{opacity:0;transition:opacity 1.4s 2.2s}
+#verse.on .vcard .en{opacity:1}
+.ev,.ph{transition:transform .35s ease-out}
+.ev:before,.ph:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,250,232,.5) 48%,transparent 61%);transform:translateX(-130%)}
+.ci:not(.side) .ev:before,.ci:not(.side) .ph:before{animation:shine 5s ease-in-out 1.2s infinite}
+@keyframes shine{0%{transform:translateX(-130%)}32%,100%{transform:translateX(130%)}}
+#countdown b{font-weight:600;display:inline-block}
+#countdown b.tk{animation:tk .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tk{from{transform:translateY(-60%) scale(.85);opacity:0}}
+#countdown .cdl{font-size:24px;text-align:center;padding:0 6vw;line-height:1.2}
 </style>
 </head>
 <body class="lock">
@@ -196,8 +233,8 @@ section:not(.vis) *{animation-play-state:paused!important}
 <div id="opener">
   <img class="fl a" data-art="corner"><img class="fl b" data-art="corner"><img class="fl c" data-art="corner"><img class="fl d" data-art="corner">
   <div class="top serif reveal" data-t="couple"></div>
-  <div id="scene"><div id="env">
-    <div class="e-back"></div>
+  <div id="scene"><div id="rays"><i></i></div><div id="env">
+    <div class="e-back"></div><div class="e-glow"></div>
     <div class="e-card"><img data-art="medal"><b data-t="couple"></b><small data-t="inviteTitle"></small></div>
     <div class="e-front"></div><div class="e-flap"></div>
     <div class="e-seal" data-t="initials"></div>
@@ -205,6 +242,7 @@ section:not(.vis) *{animation-play-state:paused!important}
   <div id="hint" class="serif">Tap the envelope to open</div>
 </div>
 
+<canvas id="spark" aria-hidden="true"></canvas>
 <audio id="audio" loop preload="auto" playsinline></audio>
 <button id="music" aria-label="Play or pause music"><svg viewBox="0 0 24 24" fill="#b8892f"><path id="musicIcon" d="M7 4l13 8-13 8z"/></svg></button>
 
@@ -222,7 +260,7 @@ section:not(.vis) *{animation-play-state:paused!important}
   <div class="lantern" style="right:4vw"><svg width="24" height="68" viewBox="0 0 34 110"><use href="#lan"/></svg></div>
 
   <!-- 1. Hero -->
-  <section id="hero"><div class="frame"><div class="pattern"></div><div class="photo"></div>
+  <section id="hero"><div class="frame"><div class="pattern"></div><div class="photo"></div><canvas id="sky"></canvas>
     <div class="hero-in">
       <img class="medal" data-art="medal">
       <div class="bism reveal" id="bism" data-t="bismillah" lang="ar" dir="rtl"></div>
@@ -459,7 +497,7 @@ else $('#rsvp').remove();
 
 /* aayat section */
 if (C.verse && C.verse.arabic) {
-  $('#verseAr').textContent = C.verse.arabic;
+  $('#verseAr').innerHTML = C.verse.arabic.split(/\s+/).map((w, i) => `<span class="vw" style="--i:${i}">${w}</span>`).join(' ');
   $('#verseEn').textContent = C.verse.english;
   $('#verseRef').textContent = '(' + C.verse.ref + ')';
 } else $('#verse').remove();
@@ -504,11 +542,23 @@ $('#copyBtn').onclick = e => {
 };
 
 /* ---------- countdown ---------- */
+const cd = $('#countdown');
+cd.innerHTML = ['days', 'hrs', 'min', 'sec'].map((u, k) => `${k ? '·' : ''}<b></b><small>${u}</small>`).join('');
+const cdn = [...cd.querySelectorAll('b')];
+const isWeddingTime = () => Date.now() >= WD && Date.now() < +WD + 3 * 864e5;
 function tick() {
-  const s = Math.floor(Math.max(0, WD - Date.now()) / 1000), p = n => String(n).padStart(2, '0');
-  $('#countdown').innerHTML = `${Math.floor(s / 86400)}<small>days</small>·${p(Math.floor(s % 86400 / 3600))}<small>hrs</small>·${p(Math.floor(s % 3600 / 60))}<small>min</small>·${p(s % 60)}<small>sec</small>`;
+  const ms = WD - Date.now();
+  if (ms <= 0) {
+    cd.innerHTML = ms > -3 * 864e5 ? '<span class="cdl">✨ The Nikah day is here — Mubarak! ✨</span>' : '<span class="cdl">Alhamdulillah — thank you for your duas</span>';
+    return false;
+  }
+  const s = Math.floor(ms / 1000), p = n => String(n).padStart(2, '0');
+  [Math.floor(s / 86400), p(Math.floor(s % 86400 / 3600)), p(Math.floor(s % 3600 / 60)), p(s % 60)].forEach((v, k) => {
+    v = String(v); const b = cdn[k];
+    if (b.textContent !== v) { b.textContent = v; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); }
+  });
 }
-tick(); setInterval(tick, 1000);
+let cdT; if (tick() !== false) cdT = setInterval(() => { if (tick() === false) { clearInterval(cdT); fireworkShow(6); } }, 1000);
 
 /* ---------- carousels ---------- */
 const evList = C.events.length === 2 ? [...C.events, ...C.events] : C.events;   // 2 cards → dono taraf card dikhe
@@ -547,12 +597,13 @@ carousel($('#evCar'), $('#evDots'), 170, 3400);
 carousel($('#phCar'), $('#phDots'), 165, 3200, i => $('#caption').textContent = C.photos[i].caption);
 
 /* ---------- scroll reveal ---------- */
-let started = false;
+let started = false, closeShower = false;
 const io = new IntersectionObserver(entries => entries.forEach(e => {
   e.target.classList.toggle('vis', e.isIntersecting);
   if (e.isIntersecting && started) {
     [...e.target.querySelectorAll('.reveal')].forEach((b, k) => setTimeout(() => b.classList.add('in'), k * 90));
     e.target.classList.add('on');
+    if (e.target.id === 'close' && !closeShower) { closeShower = true; petals(); }
   }
 }), { threshold: .12 });
 $$('section').forEach(s => io.observe(s));
@@ -571,6 +622,7 @@ tassel.addEventListener('pointerdown', e => { if (unrolled) return; y0 = e.clien
 tassel.addEventListener('pointermove', e => { if (y0 === null || unrolled) return; setP(Math.max(0, Math.min(1, (e.clientY - y0) / 300))); });
 tassel.addEventListener('pointerup', e => { if (y0 === null) return; const d = Math.abs(e.clientY - y0); y0 = null; if (d < 6 || P > .4) unroll(); else { setP(0); $('#finger').style.opacity = 1; } });
 function burst() {
+  { const r = $('#paper').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height * .55, 46, 3.4); }
   const box = $('#scroll'), cols = ['#e8c877', '#b8892f', '#d8a7a0', '#fff', '#f0c4bd'];
   for (let i = 0; i < 30; i++) {
     const b = document.createElement('i'), a = Math.random() * 6.28, r = 90 + Math.random() * 130;
@@ -592,9 +644,11 @@ function petals() {
 
 /* ---------- typed names ---------- */
 const nameHTML = n => n.split(' ').map(w => `<b class="w">${[...w].map(c => `<span>${c}</span>`).join('')}</b>`).join(' ');
+let glyph = 0;
 function typeName(el, name, cb) {
   el.innerHTML = nameHTML(name);
   const sp = [...el.querySelectorAll('span')];
+  sp.forEach(x => x.style.setProperty('--i', glyph++));
   sp.forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 110));
   setTimeout(cb, sp.length * 110 + 300);
 }
@@ -610,6 +664,152 @@ function parallax() {
   }
   requestAnimationFrame(parallax);
 }
+
+/* =====================================================================
+   ✨ EFFECTS — cursor/touch sparkles, hero night sky (stars, fireflies,
+   fireworks), card tilt. Sab canvas par, sirf zaroorat ho tab chalta hai.
+   ===================================================================== */
+const DPR = Math.min(2, devicePixelRatio || 1);
+const glowSprite = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,250,225,1)'); r.addColorStop(.22, 'rgba(255,216,125,.85)'); r.addColorStop(1, 'rgba(255,200,90,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c;
+})();
+function star4(g, x, y, r) {
+  g.beginPath(); g.moveTo(x, y - r);
+  g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r);
+  g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill();
+}
+
+/* --- sparkles that follow the finger / cursor --- */
+const SPK_COL = ['#e2b23e', '#f6d27a', '#c9962c', '#fff1bf', '#e9a99e'];
+const spk = $('#spark'), sg = spk.getContext('2d');
+let sparks = [], spkOn = false;
+function sizeSpark() { spk.width = innerWidth * DPR; spk.height = innerHeight * DPR; }
+sizeSpark(); addEventListener('resize', sizeSpark);
+function sparkle(x, y, n, power) {
+  const pw = power || .5;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = pw * (.25 + Math.random());
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .35, r: 2.2 + Math.random() * (power ? 4.5 : 3), life: 1, d: .014 + Math.random() * .02, c: SPK_COL[i % 5] });
+  }
+  if (sparks.length > 420) sparks.splice(0, sparks.length - 420);
+  if (!spkOn) { spkOn = true; requestAnimationFrame(drawSparks); }
+}
+function drawSparks() {
+  sg.setTransform(DPR, 0, 0, DPR, 0, 0); sg.clearRect(0, 0, innerWidth, innerHeight);
+  for (const p of sparks) {
+    p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .025; p.life -= p.d;
+    if (p.life <= 0) continue;
+    const r = p.r * (.4 + p.life * .6);
+    sg.globalAlpha = p.life * .55; sg.drawImage(glowSprite, p.x - r * 2, p.y - r * 2, r * 4, r * 4);
+    sg.globalAlpha = Math.min(1, p.life * 1.4); sg.fillStyle = p.c; star4(sg, p.x, p.y, r);
+  }
+  sg.globalAlpha = 1;
+  sparks = sparks.filter(p => p.life > 0);
+  if (sparks.length) requestAnimationFrame(drawSparks);
+  else { spkOn = false; sg.clearRect(0, 0, innerWidth, innerHeight); }
+}
+let lastSp = 0;
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const t = performance.now(); if (t - lastSp < 28) return; lastSp = t; sparkle(e.clientX, e.clientY, 2);
+}, { passive: true });
+addEventListener('touchmove', e => {
+  const t = performance.now(); if (t - lastSp < 40) return; lastSp = t;
+  const p = e.touches[0]; if (p) sparkle(p.clientX, p.clientY, 2);
+}, { passive: true });
+addEventListener('pointerdown', e => sparkle(e.clientX, e.clientY, e.pointerType === 'mouse' ? 12 : 8, 2.2), { passive: true });
+
+/* twinkles around the envelope while it waits */
+const ambient = setInterval(() => {
+  const env = $('#env'); if (!env || opened) return clearInterval(ambient);
+  if ($('#loader')) return;
+  const r = env.getBoundingClientRect();
+  sparkle(r.left - 40 + Math.random() * (r.width + 80), r.top - 40 + Math.random() * (r.height + 80), 1, .3);
+}, 170);
+
+/* --- hero night sky: twinkling stars, fireflies, fireworks --- */
+const sky = $('#sky'), kg = sky.getContext('2d');
+let SW = 0, SH = 0, stars = [], flies = [], rockets = [], bits = [], skyOn = false, heroVis = false, nextFw = Infinity;
+const FW_COL = [['#ffe9a8', '#f3cf7a', '#fffaf0'], ['#f7c6be', '#ffe1d9', '#ffe9a8'], ['#a8f0d4', '#e8c877', '#fffaf0'], ['#ffbf73', '#ffe08a', '#fffaf0']];
+function sizeSky() {
+  SW = sky.clientWidth; SH = sky.clientHeight; if (!SW) return;
+  sky.width = SW * DPR; sky.height = SH * DPR;
+  stars = Array.from({ length: Math.min(90, Math.round(SW * SH / 9000)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH * .3, r: .5 + Math.random() * 1.1, p: Math.random() * 6.28, s: .6 + Math.random() * 1.6 }));
+  flies = Array.from({ length: SW > 700 ? 26 : 16 }, () => ({ x: Math.random() * SW, y: SH * .2 + Math.random() * SH * .75, a: Math.random() * 6.28, v: .15 + Math.random() * .35, p: Math.random() * 6.28, r: 7 + Math.random() * 9 }));
+}
+addEventListener('resize', sizeSky);
+function firework(x, y) {
+  if (!SW) return;
+  const tx = x ?? SW * (.15 + Math.random() * .7), ty = y ?? SH * (.08 + Math.random() * .24);
+  const sy = SH * .6, g = .1;
+  rockets.push({ x: tx + (Math.random() - .5) * SW * .1, y: sy, tx, vy: -Math.sqrt(2 * g * (sy - ty)), g, trail: [] });
+}
+function explode(x, y) {
+  const col = FW_COL[Math.floor(Math.random() * FW_COL.length)], n = 54 + Math.floor(Math.random() * 20), ring = Math.random() < .35;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283 + Math.random() * .1, v = ring ? 3.2 + Math.random() * .3 : .8 + Math.random() * 3.4;
+    bits.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, d: .011 + Math.random() * .012, c: col[i % 3] });
+  }
+  bits.push({ flash: true, x, y, life: 1, d: .06 });
+  if (bits.length > 900) bits.splice(0, bits.length - 900);
+}
+function fireworkShow(count) { for (let i = 0; i < count; i++) setTimeout(() => firework(), 250 + i * 650 + Math.random() * 300); }
+function drawSky(t) {
+  if (!heroVis || document.hidden) { skyOn = false; return; }
+  kg.setTransform(DPR, 0, 0, DPR, 0, 0); kg.clearRect(0, 0, SW, SH);
+  kg.globalCompositeOperation = 'lighter';
+  for (const s of stars) {
+    const a = .25 + .75 * (.5 + .5 * Math.sin(t * .001 * s.s + s.p));
+    kg.globalAlpha = a; kg.fillStyle = '#fff8e6';
+    if (s.r > 1.3) star4(kg, s.x, s.y, s.r * 2.6); else { kg.beginPath(); kg.arc(s.x, s.y, s.r, 0, 6.283); kg.fill(); }
+  }
+  for (const f of flies) {
+    f.a += (Math.random() - .5) * .35; f.x += Math.cos(f.a) * f.v; f.y += Math.sin(f.a) * f.v * .6 - .04;
+    if (f.x < -20) f.x = SW + 20; if (f.x > SW + 20) f.x = -20; if (f.y < SH * .15) f.y = SH; if (f.y > SH + 20) f.y = SH * .3;
+    kg.globalAlpha = .15 + .7 * Math.max(0, Math.sin(t * .0016 + f.p));
+    kg.drawImage(glowSprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+  }
+  rockets = rockets.filter(r => {
+    r.trail.push([r.x, r.y]); if (r.trail.length > 10) r.trail.shift();
+    r.y += r.vy; r.vy += r.g; r.x += (r.tx - r.x) * .02;
+    kg.globalAlpha = .9; kg.strokeStyle = '#ffe3a0'; kg.lineWidth = 1.6; kg.beginPath();
+    r.trail.forEach(([x, y], k) => k ? kg.lineTo(x, y) : kg.moveTo(x, y)); kg.stroke();
+    kg.drawImage(glowSprite, r.x - 7, r.y - 7, 14, 14);
+    if (r.vy >= -.4) { explode(r.x, r.y); return false; }
+    return true;
+  });
+  for (const b of bits) {
+    b.life -= b.d; if (b.life <= 0) continue;
+    if (b.flash) { const R = 90 * (1.2 - b.life); kg.globalAlpha = b.life * .5; kg.drawImage(glowSprite, b.x - R, b.y - R, R * 2, R * 2); continue; }
+    b.px = b.x; b.py = b.y; b.vx *= .965; b.vy = b.vy * .965 + .035; b.x += b.vx; b.y += b.vy;
+    if (b.life < .3 && Math.random() < .4) continue;               // crackle / twinkle
+    kg.globalAlpha = Math.min(1, b.life * 1.3); kg.strokeStyle = b.c; kg.lineWidth = 1.8;
+    kg.beginPath(); kg.moveTo(b.px - b.vx * 2, b.py - b.vy * 2); kg.lineTo(b.x, b.y); kg.stroke();
+    kg.globalAlpha = b.life * .35; kg.drawImage(glowSprite, b.x - 5, b.y - 5, 10, 10);
+  }
+  bits = bits.filter(b => b.life > 0);
+  kg.globalAlpha = 1; kg.globalCompositeOperation = 'source-over';
+  if (performance.now() > nextFw) { firework(); nextFw = performance.now() + (isWeddingTime() ? 1500 + Math.random() * 2000 : 7000 + Math.random() * 6000); }
+  requestAnimationFrame(drawSky);
+}
+function startSky() { if (!skyOn && heroVis && !document.hidden) { skyOn = true; requestAnimationFrame(drawSky); } }
+new IntersectionObserver(en => { heroVis = en[en.length - 1].isIntersecting; startSky(); }).observe($('#hero'));
+document.addEventListener('visibilitychange', startSky);
+
+/* --- 3D tilt on the front card (mouse) --- */
+$$('.car').forEach(car => {
+  car.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    car.querySelectorAll('.ci.side > div').forEach(d => d.style.transform = '');
+    const c = car.querySelector('.ci:not(.side) > div'); if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = Math.abs(x) > .65 || Math.abs(y) > .65 ? '' : `perspective(800px) rotateY(${x * 16}deg) rotateX(${-y * 12}deg) scale(1.02)`;
+  });
+  car.addEventListener('pointerleave', () => car.querySelectorAll('.ci > div').forEach(d => d.style.transform = ''));
+});
 
 /* ---------- music ---------- */
 const audio = $('#audio'); let playing = false, hasMusic = false;
@@ -640,14 +840,17 @@ function openEnvelope() {
   if (opened || $('#loader')) return; opened = true;
   if (hasMusic) { audio.volume = 0; audio.play().then(() => { playing = true; setIcon(); fade(.55, 3500); }).catch(() => {}); }
   $('#hint').classList.remove('show');
-  $('#env').style.animation = 'none'; $('#env').classList.add('open');
+  $('#env').style.animation = 'none'; $('#env').classList.add('open'); $('#scene').classList.add('lit');
+  { const r = $('#env').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height * .3, 60, 3.6); setTimeout(() => sparkle(r.left + r.width / 2, r.top - 20, 40, 2.8), 900); }
+  if (navigator.vibrate) navigator.vibrate([20, 60, 20]);
   setTimeout(() => $('#scene').classList.add('zoom'), 2300);
   setTimeout(() => {
     $('#app').classList.add('on'); if (hasMusic) $('#music').classList.add('on');
     document.body.classList.remove('lock'); scrollTo(0, 0); started = true;
     petals(); requestAnimationFrame(parallax);
+    sizeSky(); startSky(); fireworkShow(isWeddingTime() ? 9 : 5); nextFw = performance.now() + 9000;
     $$('#hero .reveal').forEach((b, k) => setTimeout(() => b.classList.add('in'), k * 120));
-    typeName($('#name1'), first.name, () => typeName($('#name2'), second.name, () => {}));
+    typeName($('#name1'), first.name, () => typeName($('#name2'), second.name, () => $$('.name').forEach(n => n.classList.add('glint'))));
     $$('section').forEach(s => { io.unobserve(s); io.observe(s); });
   }, 2900);
   setTimeout(() => { $('#opener').style.opacity = 0; setTimeout(() => $('#opener').remove(), 950); }, 3000);
