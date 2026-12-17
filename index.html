@@ -158,7 +158,6 @@ section:not(.vis) *{animation-play-state:paused!important}
 .ph:after{content:"";position:absolute;inset:3px;border:1px solid rgba(184,137,47,.6);border-radius:116px 116px 9px 9px;pointer-events:none}
 .ph img,.ph .ph-empty{width:100%;height:100%;object-fit:cover;border-radius:112px 112px 6px 6px}
 .ph-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#f1ead8 var(--jaali) center/46px;color:var(--gold);font:italic 18px 'Cormorant Garamond',serif}
-#caption{text-align:center;font:italic 21px 'Cormorant Garamond',serif;color:var(--em);margin-top:12px;min-height:28px}
 
 /* ---------- location ---------- */
 .map{position:relative;display:block;width:min(88vw,350px);margin:16px auto 0;border-radius:18px;border:2px solid var(--gold);background:#fff4ee;overflow:hidden;box-shadow:0 10px 22px rgba(60,40,10,.2);text-decoration:none}
@@ -302,6 +301,61 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
 @keyframes peck{0%,55%,100%{transform:rotate(0)}66%,80%{transform:rotate(9deg)}}
 @keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
 @keyframes lbh{0%,50%{transform:translateY(10px) scale(0);opacity:0}64%{transform:translateY(0) scale(1.2);opacity:1}100%{transform:translate(var(--hx,0),-22px) scale(.85);opacity:0}}
+
+/* ---------- 📖 Our Story: royal flip-book ---------- */
+#story{overflow:hidden}
+.bookw{display:flex;flex-direction:column;align-items:center}
+.book{position:relative;width:min(80vw,320px);height:min(128vw,470px);margin:26px auto 0;perspective:1800px;cursor:pointer;touch-action:pan-y;user-select:none}
+.bk-base{position:absolute;inset:0;border-radius:6px 16px 16px 6px;background:#fbf1e6;box-shadow:2px 2px 0 #f1e2d2,4px 4px 0 #e7d3bd,6px 6px 0 #dcc3a7,8px 8px 0 #b8862e,0 26px 34px rgba(90,10,30,.38)}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.45,.05,.2,1),opacity .25s}
+.leaf.flipped{transform:rotateY(-180deg);opacity:0;transition:transform 1.35s cubic-bezier(.45,.05,.2,1),opacity .5s .9s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px 16px 16px 6px;overflow:hidden}
+.face.back{transform:rotateY(180deg);background:var(--damask) center/48px,linear-gradient(135deg,#7d1631,#3e0a18)}
+.face.front:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,20,10,.22),rgba(60,20,10,0) 7%,rgba(255,255,255,0) 92%,rgba(60,20,10,.08))}
+.leaf.turning .face.front:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.25));animation:tshade 1.35s ease-in-out}
+@keyframes tshade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 20px 16px;background:radial-gradient(circle at 50% 30%,#fffdf9,#fbf0e4 75%,#f3e1cc)}
+.pg:before{content:"";position:absolute;inset:9px;border:1.5px solid rgba(184,134,46,.75);border-radius:4px 12px 12px 4px;outline:1px solid rgba(184,134,46,.35);outline-offset:-6px;pointer-events:none}
+.pg .cn{position:absolute;width:46px;height:46px;z-index:2}
+.pg-ph{position:relative;width:86%;height:57%;flex:none;border-radius:999px 999px 10px 10px;padding:4px;background:linear-gradient(135deg,#f1cf85,#b8862e,#f1cf85);box-shadow:0 0 0 3px #fffaf3,0 0 0 5px #7d1631,0 10px 18px rgba(90,10,30,.3);overflow:hidden;margin-top:6px}
+.pg-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;border-radius:999px 999px 7px 7px}
+.leaf.cur .pg-ph img{animation:evzoom 9s ease-in-out infinite alternate}
+.pg-ph:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 35%,rgba(255,240,205,.5) 50%,transparent 65%);transform:translateX(-130%)}
+.leaf.cur .pg-ph:after{animation:shine 5s ease-in-out 1s infinite}
+.pg-k{margin-top:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.pg h4{font:600 30px/1.05 'Cormorant Garamond',serif;color:var(--em);margin-top:4px}
+.pg p{font:italic 15.5px/1.35 'Cormorant Garamond',serif;color:var(--ink);margin-top:6px;padding:0 6px}
+.pg-no{position:absolute;bottom:16px;left:0;right:0;font:italic 13px 'Cormorant Garamond',serif;color:var(--gold)}
+.leaf.cur .pg h4,.leaf.cur .pg p,.leaf.cur .pg-k{animation:pgin .9s ease-out both}
+.leaf.cur .pg p{animation-delay:.25s}.leaf.cur .pg h4{animation-delay:.12s}
+@keyframes pgin{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+.curl{position:absolute;right:0;bottom:0;width:34px;height:34px;z-index:6;border-radius:12px 0 14px 0;background:linear-gradient(135deg,rgba(0,0,0,0) 50%,#e8d2b8 50%,#fffaf3 78%,#f0dfc9);box-shadow:-3px -3px 6px rgba(80,30,10,.18);opacity:0;transition:opacity .4s}
+.leaf.cur:not(.last) .curl{opacity:1;animation:curl 2.2s ease-in-out infinite}
+@keyframes curl{50%{width:52px;height:52px}}
+/* cover */
+.pg.cover{justify-content:center;gap:6px;background:var(--damask) center/52px,radial-gradient(circle at 50% 40%,#b0304c,#7d1631 55%,#3e0a18)}
+.pg.cover:before{border-color:#f1cf85;outline-color:rgba(241,207,133,.5)}
+.cv-ring{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+.cv-ring:before{content:"";position:absolute;inset:0;background:var(--mandala) center/contain no-repeat;opacity:.9;animation:spin 40s linear infinite;filter:drop-shadow(0 0 6px rgba(241,207,133,.6))}
+.cv-mono{position:relative;font:600 52px/1 'Cormorant Garamond',serif;color:#fbe1a2;text-shadow:0 2px 10px rgba(0,0,0,.45),0 0 18px rgba(241,207,133,.6)}
+.cv-mono i{font-style:normal;font-size:26px;color:#ff9fb3;display:inline-block;margin:0 4px;vertical-align:middle;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.cv-t{font:600 36px 'Cormorant Garamond',serif;color:#fbe7b6;letter-spacing:.04em;margin-top:6px}
+.cv-s{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#f1cf85}
+.cv-hint{margin-top:18px;font:italic 15px 'Cormorant Garamond',serif;color:#fbe1a2;animation:pulse 1.8s ease-in-out infinite}
+/* last page */
+.pg.end{justify-content:center;gap:8px}
+.pg.end h4{font-size:34px}
+.pg.end .hrt{position:absolute;bottom:20%;width:16px;height:15px;background:center/contain no-repeat;opacity:0}
+.leaf.cur .pg.end .hrt{animation:rise2 4s ease-in infinite}
+@keyframes rise2{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-240px) scale(1.2)}}
+.end-again{margin-top:14px;font:700 11px Lato;letter-spacing:.18em;text-transform:uppercase;color:var(--em);border:1.5px solid var(--gold);border-radius:999px;padding:8px 16px;background:rgba(255,247,241,.9)}
+.ribbon{position:absolute;top:0;right:46px;width:16px;height:calc(100% + 58px);z-index:0;pointer-events:none;background:linear-gradient(90deg,#5a0f22,#b0304c 50%,#5a0f22);clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%);transform-origin:50% 0;animation:rsway 4s ease-in-out infinite alternate;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+.ribbon:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(#f1cf85,#b8862e)}
+@keyframes rsway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.bk-nav{display:flex;align-items:center;gap:14px;margin-top:22px}
+.bk-nav button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(135deg,#b0304c,#7d1631);color:#fbe7b6;font:600 22px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 4px 10px rgba(90,10,30,.25)}
+.bk-nav .dots{margin:0;padding:0}
 </style>
 </head>
 <body class="lock">
@@ -392,7 +446,8 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
   <!-- 4. Story / gallery -->
   <section id="story" style="padding:6vh 0 4vh">
     <div class="kicker reveal">Our Story</div><h2 class="title reveal">Moments we treasure</h2>
-    <div class="car" id="phCar" style="--h:400px;--w:240px"></div><div id="caption"></div><div class="dots" id="phDots"></div>
+    <div class="bookw reveal"><div class="book" id="book" role="button" aria-label="Story book: tap to turn the page"><div class="bk-base"></div><div class="ribbon"></div></div>
+      <div class="bk-nav"><button type="button" id="bkPrev" aria-label="Previous page">‹</button><div class="dots" id="bkDots"></div><button type="button" id="bkNext" aria-label="Next page">›</button></div></div>
   </section>
 
   <!-- 5. Location -->
@@ -489,14 +544,13 @@ const CONFIG = {
   medallion: '',                            // apni image ho to path do (transparent PNG) — yeh style se upar maana jayega
   music: 'music/song.mp3',                  // na ho to music button chhup jayega
 
-  photos: [                                 // jitni chahe utni photos
-    { src: 'images/p1.svg?v=2', caption: 'Where it all began' },
-    { src: 'images/p2.svg?v=2', caption: 'Under the garden leaves' },
-    { src: 'images/p3.svg?v=2', caption: 'Golden hour, together' },
-    { src: 'images/p4.svg?v=2', caption: 'Mehendi colours' },
-    { src: 'images/p5.svg?v=2', caption: 'Qubool hai' },
-    { src: 'images/p6.svg?v=2', caption: 'Our forever begins' }
+  // "Moments we treasure" — kitaab ke panne. Jitne chahe utne panne jodo.
+  story: [
+    { photo: 'images/haldi.webp?v=1',  chapter: 'Chapter I · 8 January',   title: 'Rang-e-Haldi',      text: 'Turmeric, laughter and marigolds — where our colours first came together.' },
+    { photo: 'images/hero.webp?v=3',   chapter: 'Chapter II · 9 January',  title: 'Qubool Hai',        text: 'Two hearts, one dua — bound together by Allah’s mercy, forever.' },
+    { photo: 'images/walima.webp?v=1', chapter: 'Chapter III · 10 January', title: 'Our Forever Begins', text: 'With family, love and a lifetime of smiles ahead of us.' }
   ],
+  storyEnd: { title: 'And the story continues…', text: 'Every chapter ahead will be written with your duas and love.' },
 
   familiesHtml: 'With love,<br><b>Shaikh Family</b>',
   rsvp: { label: 'Kindly RSVP:', phone: '' }   // number daalo, jaise '+91 98xxx xxxxx' — khali = line nahi dikhegi
@@ -708,7 +762,6 @@ $('#lbWrap').innerHTML = `<svg class="lovebirds" viewBox="0 0 200 118" aria-hidd
 const evList = C.events.length < 4 ? [...C.events, ...C.events] : C.events;   // kam cards → dohra do taaki dono taraf card dikhe
 $('#evCar').dataset.real = C.events.length;
 $('#evCar').innerHTML = evList.map(ev => `<div class="ci"><div class="ev"><div class="art${ev.photo ? ' pic' : ''}">${ev.photo ? `<img src="${ev.photo}" alt="${ev.title}">` : SCENES[ev.scene] || SCENES.pheras}</div><div class="ico"><b>${ev.icon}</b></div><div class="body"><h3>${ev.title}</h3><p><b>${ev.date}</b><br>${ev.time}</p>${ev.place ? `<p>${ev.place}</p>` : ''}${C.dressCode ? `<div class="dress"><i></i><span>${C.dressCode}</span></div>` : ''}</div></div></div>`).join('');
-$('#phCar').innerHTML = C.photos.map((p, i) => `<div class="ci"><div class="ph"><img src="${p.src}" alt="" onerror="this.outerHTML='<div class=&quot;ph-empty&quot;>Photo ${i + 1}<small style=&quot;font:12px Lato&quot;>${p.src}</small></div>'"></div></div>`).join('');
 
 function carousel(el, dotsEl, step, interval, onChange) {
   const items = [...el.children], n = items.length; if (!n) return;
@@ -738,7 +791,58 @@ function carousel(el, dotsEl, step, interval, onChange) {
   layout();
 }
 carousel($('#evCar'), $('#evDots'), 170, 3400);
-carousel($('#phCar'), $('#phDots'), 165, 3200, i => $('#caption').textContent = C.photos[i].caption);
+
+
+/* ---------- 📖 Our Story flip-book ---------- */
+(() => {
+  const book = $('#book'), mono = `${first.name[0]}<i>♥</i>${second.name[0]}`;
+  const corners = ['c1', 'c2', 'c3', 'c4'].map(c => `<svg class="cn ${c}"><use href="#cor"/></svg>`).join('');
+  const pages = [
+    `<div class="pg cover">${corners}<div class="cv-ring"><div class="cv-mono">${mono}</div></div><div class="cv-t">Our Story</div><div class="cv-s">${C.coupleShort}</div><div class="cv-hint">Tap to open ›</div></div>`,
+    ...C.story.map((pg, k) => `<div class="pg">${corners}<div class="pg-ph"><img src="${pg.photo}" alt="${pg.title}"></div><div class="pg-k">${pg.chapter}</div><h4>${pg.title}</h4><p>${pg.text}</p><div class="pg-no">— ${k + 1} —</div></div>`),
+    `<div class="pg end">${corners}<svg class="lovebirds" style="width:150px" viewBox="0 0 200 118">${$('#lbWrap svg') ? $('#lbWrap svg').innerHTML : ''}</svg><h4>${C.storyEnd.title}</h4><p>${C.storyEnd.text}</p><div class="end-again">↺ Read again</div>${Array.from({length: 7}, (_, i) => `<i class="hrt" style="left:${14 + i * 12}%;background-image:url('${i % 2 ? ART.heartg : ART.heart}');--x:${(i % 2 ? 1 : -1) * (10 + i * 4)}px;animation-delay:${i * .55}s"></i>`).join('')}</div>`
+  ];
+  const n = pages.length;
+  book.querySelector('.bk-base').insertAdjacentHTML('afterend', pages.map((h, i) => `<div class="leaf" style="z-index:${n - i}"><div class="face front">${h}<i class="curl"></i></div><div class="face back"></div></div>`).join(''));
+  const leaves = [...book.querySelectorAll('.leaf')];
+  $('#bkDots').innerHTML = '<i></i>'.repeat(n);
+  const dots = [...$('#bkDots').children];
+  let cur = 0, busy = false, lastTouch = 0;
+  function paint() {
+    leaves.forEach((l, i) => { l.classList.toggle('cur', i === cur); l.classList.toggle('last', i === n - 1); });
+    dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+  }
+  function glitter() { const r = book.getBoundingClientRect(); if (typeof sparkle === 'function') sparkle(r.left + r.width * .5, r.top + r.height * .45, 26, 2.6); }
+  function flip(d) {
+    if (busy) return; lastTouch = Date.now();
+    if (d > 0 && cur === n - 1) return closeBook();
+    if (d < 0 && cur === 0) return;
+    busy = true;
+    const l = d > 0 ? leaves[cur] : leaves[cur - 1];
+    l.style.zIndex = n + 2; l.classList.add('turning');
+    l.classList.toggle('flipped', d > 0);
+    cur += d; paint(); setTimeout(glitter, 500);
+    setTimeout(() => { l.classList.remove('turning'); leaves.forEach((x, i) => x.style.zIndex = x.classList.contains('flipped') ? i : n - i); busy = false; }, 1400);
+  }
+  function closeBook() {
+    busy = true;
+    [...leaves].reverse().forEach((l, k) => setTimeout(() => { l.style.zIndex = n + 2 + k; l.classList.remove('flipped'); }, k * 180));
+    setTimeout(() => { cur = 0; leaves.forEach((x, i) => x.style.zIndex = n - i); paint(); busy = false; }, n * 180 + 1300);
+  }
+  let sx = null;
+  book.addEventListener('pointerdown', e => { sx = e.clientX; });
+  book.addEventListener('pointerup', e => {
+    if (sx === null) return; const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 35) return flip(dx < 0 ? 1 : -1);
+    const r = book.getBoundingClientRect();
+    flip(e.clientX - r.left < r.width * .3 ? -1 : 1);
+  });
+  $('#bkPrev').onclick = () => flip(-1);
+  $('#bkNext').onclick = () => flip(1);
+  const sec = $('#story');
+  setInterval(() => { if (sec.classList.contains('vis') && started && Date.now() - lastTouch > 6000 && cur < n - 1) flip(1); }, 4800);
+  paint();
+})();
 
 /* ---------- scroll reveal ---------- */
 let started = false, closeShower = false;
