@@ -139,10 +139,14 @@ section:not(.vis) *{animation-play-state:paused!important}
 .dots{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap;padding:0 30px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#d9cfae;transition:background .3s}
 .dots i.on{background:var(--gold)}
-.ev{height:420px;border-radius:125px 125px 16px 16px;background:#fff6f1 var(--marble) center/cover;border:5px solid var(--em);box-shadow:0 0 0 2px var(--gold),0 14px 26px rgba(90,10,30,.28);overflow:hidden;text-align:center;position:relative}
-.ev .art{height:170px;overflow:hidden}
+.ev{height:460px;border-radius:125px 125px 16px 16px;background:#fff6f1 var(--marble) center/cover;border:5px solid var(--em);box-shadow:0 0 0 2px var(--gold),0 14px 26px rgba(90,10,30,.28);overflow:hidden;text-align:center;position:relative}
+.ev .art{height:255px;overflow:hidden}
+.ev .art.pic:after{display:none}
+.ev .art img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;animation:evzoom 14s ease-in-out infinite alternate}
+@keyframes evzoom{to{transform:scale(1.08)}}
+.ev .art:before{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;z-index:1;background:linear-gradient(transparent,rgba(255,247,241,.85))}
 .ev .art svg{width:100%;height:100%;display:block;filter:blur(1.2px);transform:scale(1.04)}
-.ev .ico{position:absolute;left:50%;top:138px;margin-left:-20px;width:40px;height:40px;border-radius:50%;background:var(--iv);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;z-index:2}
+.ev .ico{position:absolute;left:50%;top:234px;margin-left:-20px;width:40px;height:40px;border-radius:50%;background:var(--iv);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;z-index:2}
 .ev .ico b{font-weight:400;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:scale(1.25) rotate(8deg)}}
 .ev .body{padding:26px 14px 0}
@@ -382,7 +386,7 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
   <!-- 3. Events -->
   <section id="events" style="padding:7vh 0 4vh">
     <div class="kicker reveal">Wedding Festivities</div><h2 class="title reveal">Join our celebrations</h2>
-    <div class="car" id="evCar" style="--h:450px;--w:250px"></div><div class="dots" id="evDots"></div>
+    <div class="car" id="evCar" style="--h:490px;--w:250px"></div><div class="dots" id="evDots"></div>
   </section>
 
   <!-- 4. Story / gallery -->
@@ -470,9 +474,11 @@ const CONFIG = {
   ],
 
   // scene: haldi | mehendi | sangeet | nikah | pheras | reception
+  // photo = event card ki tasveer (khali = illustration). place khali = line nahi dikhegi
   events: [
-    { title: 'Nikah',              icon: '🌙', scene: 'nikah',     date: 'Saturday, 9 January 2027', time: '11:30 AM', place: 'Shubhmangal Karyalay,<br>Malegaon–Satana Road, Lakhmapur' },
-    { title: 'Walima (Reception)', icon: '🍽️', scene: 'reception', date: 'Sunday, 10 January 2027',  time: '7:00 PM',  place: 'Dolphin Club, Nandgaon' }
+    { title: 'Haldi',              icon: '🌼', scene: 'haldi',     photo: 'images/haldi.webp?v=1',  date: 'Friday, 8 January 2027',   time: '8:00 PM',  place: '' },
+    { title: 'Nikah',              icon: '🌙', scene: 'nikah',     photo: 'images/hero.webp?v=3',   date: 'Saturday, 9 January 2027', time: '11:30 AM', place: 'Shubhmangal Karyalay,<br>Malegaon–Satana Road, Lakhmapur' },
+    { title: 'Walima (Reception)', icon: '🍽️', scene: 'reception', photo: 'images/walima.webp?v=1', date: 'Sunday, 10 January 2027',  time: '7:00 PM',  place: 'Dolphin Club, Nandgaon' }
   ],
   dressCode: '',                            // jaise 'Dress code: Pastels' — khali = nahi dikhega
 
@@ -699,9 +705,9 @@ $('#lbWrap').innerHTML = `<svg class="lovebirds" viewBox="0 0 200 118" aria-hidd
   <image class="lb-heart h2" href="${ART.heartg}" x="93" y="12" width="14" height="13" style="--hx:8px"/></svg>`;
 
 /* ---------- carousels ---------- */
-const evList = C.events.length === 2 ? [...C.events, ...C.events] : C.events;   // 2 cards → dono taraf card dikhe
+const evList = C.events.length < 4 ? [...C.events, ...C.events] : C.events;   // kam cards → dohra do taaki dono taraf card dikhe
 $('#evCar').dataset.real = C.events.length;
-$('#evCar').innerHTML = evList.map(ev => `<div class="ci"><div class="ev"><div class="art">${SCENES[ev.scene] || SCENES.pheras}</div><div class="ico"><b>${ev.icon}</b></div><div class="body"><h3>${ev.title}</h3><p><b>${ev.date}</b><br>${ev.time}</p><p>${ev.place}</p>${C.dressCode ? `<div class="dress"><i></i><span>${C.dressCode}</span></div>` : ''}</div></div></div>`).join('');
+$('#evCar').innerHTML = evList.map(ev => `<div class="ci"><div class="ev"><div class="art${ev.photo ? ' pic' : ''}">${ev.photo ? `<img src="${ev.photo}" alt="${ev.title}">` : SCENES[ev.scene] || SCENES.pheras}</div><div class="ico"><b>${ev.icon}</b></div><div class="body"><h3>${ev.title}</h3><p><b>${ev.date}</b><br>${ev.time}</p>${ev.place ? `<p>${ev.place}</p>` : ''}${C.dressCode ? `<div class="dress"><i></i><span>${C.dressCode}</span></div>` : ''}</div></div></div>`).join('');
 $('#phCar').innerHTML = C.photos.map((p, i) => `<div class="ci"><div class="ph"><img src="${p.src}" alt="" onerror="this.outerHTML='<div class=&quot;ph-empty&quot;>Photo ${i + 1}<small style=&quot;font:12px Lato&quot;>${p.src}</small></div>'"></div></div>`).join('');
 
 function carousel(el, dotsEl, step, interval, onChange) {
