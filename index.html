@@ -93,7 +93,6 @@ section:not(.vis) *{animation-play-state:paused!important}
 .frame .pattern{position:absolute;inset:0;background:var(--jaali) center/70px;opacity:.12}
 .frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,12,8,.32) 0,rgba(28,12,8,0) 16%,rgba(28,12,8,0) 34%,rgba(30,12,8,.55) 50%,rgba(24,10,6,.84) 74%,rgba(20,8,5,.92) 100%)}
 .hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:7vh 12vw 9vh;gap:.6vh}
-.medal{width:min(14vh,34vw);filter:drop-shadow(0 2px 6px #000b)}
 .tag{font-size:clamp(11px,1.7vh,14px);letter-spacing:.16em;text-transform:uppercase;color:#e9cf9a;text-shadow:0 1px 6px #0009}
 .name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,min(5.6vh,9.4vw),46px);line-height:1.02;min-height:1.05em;color:#f8e9d0;text-shadow:0 2px 12px #000a}
 .name .w{display:inline-block;white-space:nowrap}
@@ -215,7 +214,6 @@ section:not(.vis) *{animation-play-state:paused!important}
 .lantern svg{animation:lglow 3.2s ease-in-out infinite}
 .lantern:nth-of-type(2n) svg{animation-delay:-1.4s}
 @keyframes lglow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,200,90,.45))}50%{filter:drop-shadow(0 0 11px rgba(255,212,110,.95))}}
-.medal{animation:mglow 4s ease-in-out infinite}
 @keyframes mglow{50%{filter:drop-shadow(0 2px 6px #000b) drop-shadow(0 0 16px rgba(255,214,120,.75))}}
 .name.glint span{animation:glint 5.5s ease-in-out infinite;animation-delay:calc(var(--i) * 70ms)}
 @keyframes glint{0%,14%,100%{color:#f8e9d0}7%{color:#fffaf0;text-shadow:0 0 10px #ffd98a,0 0 24px #e8c877,0 2px 12px #000a}}
@@ -276,7 +274,6 @@ h2.title.in:after{transform:scaleX(1)}
   <!-- 1. Hero -->
   <section id="hero"><div class="frame"><div class="pattern"></div><div class="photo-bg"></div><div class="photo"></div><div class="shine"></div><canvas id="sky"></canvas><div class="jhalar" id="jhalar"></div><div class="gild"></div>
     <div class="hero-in">
-      <img class="medal" data-art="medal">
       <div class="bism reveal" id="bism" data-t="bismillah" lang="ar" dir="rtl"></div>
       <div class="tag reveal" data-t="together"></div>
       <div class="name" id="name1"></div>
