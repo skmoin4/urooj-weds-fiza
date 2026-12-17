@@ -356,6 +356,23 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
 .bk-nav{display:flex;align-items:center;gap:14px;margin-top:22px}
 .bk-nav button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(135deg,#b0304c,#7d1631);color:#fbe7b6;font:600 22px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 4px 10px rgba(90,10,30,.25)}
 .bk-nav .dots{margin:0;padding:0}
+
+/* quote pages */
+.pg-q{position:relative;width:88%;height:59%;flex:none;margin-top:6px;padding:46px 14px 16px;display:flex;align-items:center;justify-content:center;border-radius:999px 999px 12px 12px;border:2px solid #f1cf85;background:radial-gradient(circle at 50% 40%,#9a1f3a,#5a0f22 70%,#3e0a18);box-shadow:0 0 0 3px #fffaf3,0 0 0 5px #b8862e,0 10px 18px rgba(90,10,30,.3);overflow:hidden}
+.pg-q:before{content:"";position:absolute;left:50%;top:55%;width:240px;height:240px;margin:-120px 0 0 -120px;background:var(--mandala) center/contain no-repeat;opacity:.22;animation:spin 60s linear infinite}
+.pg-q:after{content:"";position:absolute;inset:6px;border-radius:999px 999px 8px 8px;border:1px dashed rgba(241,207,133,.55);pointer-events:none}
+.pg-q .q-lan{position:absolute;top:0;left:50%;margin-left:-11px;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,212,110,.8))}
+.pg-q .ar{position:relative;font:700 33px/1.8 Amiri,serif;color:#fbe1a2;text-shadow:0 0 14px rgba(241,207,133,.55),0 2px 6px rgba(0,0,0,.5)}
+.pg-q .ar.long{font-size:25px;line-height:1.75}
+.pg-q .qw{display:inline-block;opacity:0;transform:translateY(8px) scale(.9);filter:blur(4px)}
+.leaf.cur .pg-q .qw{animation:qw .8s ease-out both;animation-delay:calc(var(--i) * 160ms + .35s)}
+@keyframes qw{to{opacity:1;transform:none;filter:none}}
+.pg-q .tw{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6d8;box-shadow:0 0 6px 2px rgba(255,226,150,.8);animation:twk 2.4s ease-in-out infinite}
+.pg-q .tw:nth-of-type(1){left:16%;top:30%}.pg-q .tw:nth-of-type(2){left:82%;top:26%;animation-delay:-.6s}.pg-q .tw:nth-of-type(3){left:12%;top:72%;animation-delay:-1.2s}
+.pg-q .tw:nth-of-type(4){left:88%;top:68%;animation-delay:-1.8s}.pg-q .tw:nth-of-type(5){left:30%;top:14%;animation-delay:-.9s}.pg-q .tw:nth-of-type(6){left:68%;top:12%;animation-delay:-1.5s}
+@keyframes twk{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.pg-q~h4{font-size:28px}
+.pg-q~p{font-size:16.5px}
 </style>
 </head>
 <body class="lock">
@@ -544,13 +561,21 @@ const CONFIG = {
   medallion: '',                            // apni image ho to path do (transparent PNG) — yeh style se upar maana jayega
   music: 'music/song.mp3',                  // na ho to music button chhup jayega
 
-  // "Moments we treasure" — kitaab ke panne. Jitne chahe utne panne jodo.
+  // "Moments we treasure" — kitaab ke panne (Qur'an aur Hadith). Jitne chahe utne panne jodo.
+  // photo: '...' doge to us panne par aayat ki jagah tasveer dikhegi.
   story: [
-    { photo: 'images/haldi.webp?v=1',  chapter: 'Chapter I · 8 January',   title: 'Rang-e-Haldi',      text: 'Turmeric, laughter and marigolds — where our colours first came together.' },
-    { photo: 'images/hero.webp?v=3',   chapter: 'Chapter II · 9 January',  title: 'Qubool Hai',        text: 'Two hearts, one dua — bound together by Allah’s mercy, forever.' },
-    { photo: 'images/walima.webp?v=1', chapter: 'Chapter III · 10 January', title: 'Our Forever Begins', text: 'With family, love and a lifetime of smiles ahead of us.' }
+    { arabic: 'وَخَلَقْنَاكُمْ أَزْوَاجًا', ref: 'Surah An-Naba · 78:8', title: 'Created in Pairs',
+      text: '“And We created you in pairs.”' },
+    { arabic: 'هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ', ref: 'Surah Al-Baqarah · 2:187', title: 'A Garment for Each Other',
+      text: '“They are a garment for you, and you are a garment for them.”' },
+    { arabic: 'وَمِن كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ', ref: 'Surah Adh-Dhariyat · 51:49', title: 'Everything in Pairs',
+      text: '“And of everything We created pairs, that perhaps you may remember.”' },
+    { arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ', ref: 'Surah Al-Furqan · 25:74', title: 'Coolness of Our Eyes',
+      text: '“Our Lord, grant us from our spouses and offspring the coolness of our eyes.”' },
+    { arabic: 'بَارَكَ ٱللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ', ref: 'Sunan Abi Dawud · 2130', title: 'The Nikah Dua',
+      text: '“May Allah bless you, shower His blessings upon you, and unite you both in goodness.”' }
   ],
-  storyEnd: { title: 'And the story continues…', text: 'Every chapter ahead will be written with your duas and love.' },
+  storyEnd: { title: 'Aameen', text: 'Please remember us in your duas as we begin this beautiful journey together.' },
 
   familiesHtml: 'With love,<br><b>Shaikh Family</b>',
   rsvp: { label: 'Kindly RSVP:', phone: '' }   // number daalo, jaise '+91 98xxx xxxxx' — khali = line nahi dikhegi
@@ -798,8 +823,14 @@ carousel($('#evCar'), $('#evDots'), 170, 3400);
   const book = $('#book'), mono = `${first.name[0]}<i>♥</i>${second.name[0]}`;
   const corners = ['c1', 'c2', 'c3', 'c4'].map(c => `<svg class="cn ${c}"><use href="#cor"/></svg>`).join('');
   const pages = [
-    `<div class="pg cover">${corners}<div class="cv-ring"><div class="cv-mono">${mono}</div></div><div class="cv-t">Our Story</div><div class="cv-s">${C.coupleShort}</div><div class="cv-hint">Tap to open ›</div></div>`,
-    ...C.story.map((pg, k) => `<div class="pg">${corners}<div class="pg-ph"><img src="${pg.photo}" alt="${pg.title}"></div><div class="pg-k">${pg.chapter}</div><h4>${pg.title}</h4><p>${pg.text}</p><div class="pg-no">— ${k + 1} —</div></div>`),
+    `<div class="pg cover">${corners}<div class="cv-ring"><div class="cv-mono">${mono}</div></div><div class="cv-t">In Pairs</div><div class="cv-s">${C.coupleShort}</div><div class="cv-hint">Tap to open ›</div></div>`,
+    ...C.story.map((pg, k) => {
+      const words = (pg.arabic || '').split(/\s+/);
+      const top = pg.photo
+        ? `<div class="pg-ph"><img src="${pg.photo}" alt="${pg.title}"></div>`
+        : `<div class="pg-q"><svg class="q-lan" width="22" height="70" viewBox="0 0 34 110"><use href="#lan"/></svg>${'<i class="tw"></i>'.repeat(6)}<p class="ar${words.length > 6 ? ' long' : ''}" lang="ar" dir="rtl">${words.map((w, i) => `<span class="qw" style="--i:${i}">${w}</span>`).join(' ')}</p></div>`;
+      return `<div class="pg">${corners}${top}<div class="pg-k">${pg.ref || pg.chapter || ''}</div><h4>${pg.title}</h4><p>${pg.text}</p><div class="pg-no">— ${k + 1} —</div></div>`;
+    }),
     `<div class="pg end">${corners}<svg class="lovebirds" style="width:150px" viewBox="0 0 200 118">${$('#lbWrap svg') ? $('#lbWrap svg').innerHTML : ''}</svg><h4>${C.storyEnd.title}</h4><p>${C.storyEnd.text}</p><div class="end-again">↺ Read again</div>${Array.from({length: 7}, (_, i) => `<i class="hrt" style="left:${14 + i * 12}%;background-image:url('${i % 2 ? ART.heartg : ART.heart}');--x:${(i % 2 ? 1 : -1) * (10 + i * 4)}px;animation-delay:${i * .55}s"></i>`).join('')}</div>`
   ];
   const n = pages.length;
