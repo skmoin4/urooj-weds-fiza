@@ -373,6 +373,58 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
 @keyframes twk{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
 .pg-q~h4{font-size:28px}
 .pg-q~p{font-size:16.5px}
+
+/* =====================================================================
+   ✨ DECOR LAYER — same layout, extra sparkle & motion
+   ===================================================================== */
+/* envelope: glowing seal pulse + hearts drifting up from the envelope */
+.e-seal{animation:sealp 2.2s ease-in-out infinite}
+@keyframes sealp{50%{box-shadow:0 0 0 3px rgba(241,207,133,.35),0 0 0 11px rgba(241,207,133,.16),0 0 24px 8px rgba(255,214,120,.55)}}
+#env.open .e-seal{animation:none}
+#ehearts{position:absolute;left:50%;top:50%;width:0;height:0}
+.ehrt{position:absolute;left:0;top:0;margin:-8px;width:var(--s);height:var(--s);background:center/contain no-repeat;opacity:0;pointer-events:none;animation:erise var(--t) ease-out var(--d) infinite}
+@keyframes erise{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-190px) scale(1.1) rotate(var(--r))}}
+/* hero: gold-foil names + calligraphic swash */
+.name.foil span{color:transparent;background:linear-gradient(100deg,#f3d58f 0%,#fff6dc 18%,#d4a243 36%,#f8e2a6 54%,#c8923a 72%,#fff3cf 90%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;text-shadow:none;animation:foil 5s linear infinite;animation-delay:calc(var(--i) * -.12s)}
+.name.foil{filter:drop-shadow(0 2px 6px rgba(0,0,0,.65)) drop-shadow(0 0 10px rgba(241,207,133,.35))}
+@keyframes foil{to{background-position:300% 0}}
+.swash{width:min(56vw,230px);height:22px;overflow:visible;margin:-2px 0 2px}
+.swash path{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1) .4s}
+.swash.in path{stroke-dashoffset:0}
+.swash .sh-heart{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .6s 2s,transform .8s cubic-bezier(.3,1.6,.5,1) 2s}
+.swash.in .sh-heart{opacity:1;transform:scale(1)}
+/* verse: light tracing the border + hanging crescent */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.vtrail{position:absolute;inset:-3px;border-radius:113px 113px 19px 19px;padding:3px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 68%,#f1cf85 80%,#fff6d8 87%,#e05a76 94%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:trail 6s linear infinite}
+@keyframes trail{to{--a:360deg}}
+.vmoon{position:absolute;top:-52px;left:50%;width:30px;margin-left:-15px;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(241,207,133,.95))}
+#verse{padding-top:11vh}
+/* save the date: wax seal stamp after unrolling */
+.wax{position:absolute;right:12px;bottom:12px;z-index:3;width:60px;height:60px;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 35% 30%,#e0566f,#9a1f3a 55%,#5a0f22);box-shadow:0 3px 7px rgba(0,0,0,.35),inset 0 0 0 5px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font:600 17px 'Cormorant Garamond',serif;color:#fbe1a2;opacity:0;transform:scale(3.2) rotate(-30deg)}
+.wax:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(251,225,162,.7)}
+.wax.on{animation:stamp .5s cubic-bezier(.55,0,.6,1.5) forwards}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-12deg)}}
+#scroll.thud{animation:thud .35s ease-out .45s}
+@keyframes thud{30%{transform:translateY(4px)}60%{transform:translateY(-2px)}}
+/* events: front card breathes with a golden glow */
+.ci:not(.side) .ev{animation:cglow 3.2s ease-in-out infinite}
+@keyframes cglow{50%{box-shadow:0 0 0 2px var(--gold),0 0 0 6px rgba(255,247,241,.9),0 0 0 7px rgba(184,134,46,.5),0 0 26px 6px rgba(241,207,133,.55),0 16px 28px rgba(90,10,30,.3)}}
+.ev .art.pic img{animation:evzoom 10s ease-in-out infinite alternate}
+/* map: travelling car + ripples at the venue */
+.rip{transform-box:fill-box;transform-origin:center;animation:rip 2.4s ease-out infinite}
+.rip+.rip{animation-delay:1.2s}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(5);opacity:0}}
+/* closing: sky lanterns float up */
+.skyl{position:fixed;z-index:58;width:34px;height:46px;margin:-23px 0 0 -17px;pointer-events:none;border-radius:42% 42% 14% 14%/34% 34% 14% 14%;background:linear-gradient(#ffe39a,#ffae4a 55%,#e8622c);box-shadow:0 0 22px 8px rgba(255,170,60,.5),inset 0 -8px 12px rgba(255,255,210,.75);animation:skyrise var(--t) cubic-bezier(.3,.1,.6,1) forwards}
+.skyl:before{content:"";position:absolute;left:30%;right:30%;bottom:-4px;height:6px;border-radius:50%;background:radial-gradient(#fff,#ffd36e 50%,transparent 70%)}
+.skyl:after{content:"";position:absolute;inset:4px 7px 10px;border-left:1px solid rgba(160,60,20,.35);border-right:1px solid rgba(160,60,20,.35)}
+@keyframes skyrise{0%{transform:translate(0,0) scale(.6);opacity:0}8%{opacity:1;transform:translate(0,-20px) scale(1)}50%{transform:translate(var(--x),-48vh) rotate(6deg) scale(.85)}100%{transform:translate(calc(var(--x) * -.6),-105vh) rotate(-5deg) scale(.45);opacity:0}}
+.skyline{animation:lglow 3.4s ease-in-out infinite}
+/* progress thread + letter-by-letter titles */
+#prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:35;pointer-events:none;background:linear-gradient(90deg,#b8862e,#f1cf85,#e05a76);box-shadow:0 0 8px rgba(241,207,133,.9)}
+#prog i{position:absolute;right:-8px;top:-6px;width:15px;height:14px;background:center/contain no-repeat;animation:beat 1.4s ease-in-out infinite}
+h2.title .lt{display:inline-block;opacity:0;transform:translateY(.45em) rotateX(85deg);transition:opacity .6s,transform .8s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i) * 32ms + .15s)}
+h2.title.in .lt{opacity:1;transform:none}
 </style>
 </head>
 <body class="lock">
@@ -383,7 +435,7 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
 <div id="opener">
   <img class="fl a" data-art="corner"><img class="fl b" data-art="corner"><img class="fl c" data-art="corner"><img class="fl d" data-art="corner">
   <div class="top serif reveal" data-t="couple"></div>
-  <div id="scene"><div id="rays"><i></i></div><div id="env">
+  <div id="scene"><div id="rays"><i></i></div><div id="ehearts"></div><div id="env">
     <div class="e-back"></div><div class="e-glow"></div>
     <div class="e-card"><img data-art="medal"><b data-t="couple"></b><small data-t="inviteTitle"></small></div>
     <div class="e-front"></div><div class="e-flap"></div>
@@ -403,6 +455,7 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
 </defs></svg>
 
 <div id="app">
+  <div id="prog"><i></i></div>
   <div id="hearts" aria-hidden="true"></div>
   <div class="corner tl"><img data-art="corner"></div><div class="corner tr"><img data-art="corner"></div>
   <div class="corner bl"><img data-art="corner"></div><div class="corner br"><img data-art="corner"></div>
@@ -419,6 +472,7 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
       <div class="par reveal" data-t="parents1"></div>
       <div class="amp reveal">&amp;</div>
       <div class="name" id="name2"></div>
+      <svg class="swash reveal" viewBox="0 0 230 22" aria-hidden="true"><g fill="none" stroke="#e9cf9a" stroke-width="1.3" stroke-linecap="round"><path d="M104 11C84 2 60 20 40 11S10 6 2 12"/><path d="M126 11c20-9 44 9 64 0s30-5 38 1"/></g><path class="sh-heart" d="M115 17s-7-4.5-7-9a3.6 3.6 0 0 1 7-1 3.6 3.6 0 0 1 7 1c0 4.5-7 9-7 9z" fill="#e05a76" stroke="#f1cf85" stroke-width=".8"/></svg>
       <div class="par reveal" data-t="parents2"></div>
       <div class="par invite reveal" data-t="inviteLine"></div>
     </div>
@@ -427,7 +481,8 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
 
   <!-- 2. Save the date -->
   <section id="verse">
-    <div class="vcard reveal">
+    <div class="vcard reveal"><i class="vtrail"></i>
+      <svg class="vmoon" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 0v30" stroke="#b8862e" stroke-width="1.2"/><mask id="vmm"><rect width="30" height="70" fill="#fff"/><circle cx="20" cy="42" r="10" fill="#000"/></mask><circle cx="14" cy="46" r="12" fill="#f1cf85" mask="url(#vmm)"/><path d="M22 52l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#f1cf85"/></svg>
       <svg class="vorn" viewBox="0 0 120 14"><use href="#orn"/></svg>
       <p class="ar" id="verseAr" lang="ar" dir="rtl"></p>
       <p class="en" id="verseEn"></p>
@@ -444,6 +499,7 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
         <img data-art="medal" style="width:72px">
         <div class="day" data-t="weekday"></div><div class="big" data-t="dayNum"></div>
         <div class="mon" data-t="month"></div><div class="yr" data-t="year"></div><div class="muh" data-t="muhurat"></div>
+        <div class="wax" id="wax" data-t="initials"></div>
       </div></div>
       <div id="roller"><div class="cyl"></div><div class="cap l"></div><div class="cap r"></div>
         <div id="tassel"><svg width="46" height="96" viewBox="0 0 46 96"><path d="M23 0v30" stroke="#b8892f" stroke-width="2.4"/><circle cx="23" cy="34" r="6" fill="#b8892f"/><path d="M13 42h20l4 12H9z" fill="#7d1631" stroke="#b8892f"/><g stroke="#7d1631" stroke-width="3" stroke-linecap="round"><path d="M12 56v34M17 56v38M23 56v40M29 56v38M34 56v34"/></g><path d="M9 62h28" stroke="#b8892f" stroke-width="2"/></svg></div>
@@ -479,6 +535,9 @@ h2.title{text-shadow:0 1px 0 #fff,0 0 22px rgba(233,150,160,.45)}
         <path d="M0 190C80 200 120 140 190 150S300 110 350 70" stroke="#fff4ee" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
         <path class="route" d="M30 205C95 214 125 150 190 152S285 118 298 88" pathLength="420"/>
         <circle cx="30" cy="205" r="6" fill="#b8892f"/>
+        <circle class="rip" cx="298" cy="86" r="6" fill="none" stroke="#e05a76" stroke-width="1.5"/><circle class="rip" cx="298" cy="86" r="6" fill="none" stroke="#b8862e" stroke-width="1.5"/>
+        <g id="mover" opacity="0"><g transform="scale(1.15)"><rect x="-10" y="-5" width="20" height="9" rx="3" fill="#7d1631" stroke="#f1cf85" stroke-width=".8"/><path d="M-6-5l2.5-4.5h7L6-5z" fill="#b0304c" stroke="#f1cf85" stroke-width=".7"/><path d="M-3.5-8.5h2.6v3.2h-3.8zM1-8.5h2.4l1.4 3.2H1z" fill="#ffe9a8"/><circle cx="-5.5" cy="4.5" r="2.4" fill="#2a0610" stroke="#f1cf85" stroke-width=".6"/><circle cx="5.5" cy="4.5" r="2.4" fill="#2a0610" stroke="#f1cf85" stroke-width=".6"/><path d="M10-1.5h4" stroke="#ffe9a8" stroke-width="2" stroke-linecap="round"/></g>
+          <animateMotion id="drive" dur="3.2s" begin="indefinite" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .4 1" path="M30 205C95 214 125 150 190 152S285 118 298 88"/></g>
         <g class="pin"><g transform="translate(298 88)"><ellipse cx="0" cy="2" rx="9" ry="3" fill="#0004"/><path d="M0 0v-8" stroke="#b8892f" stroke-width="2"/><path d="M-7-12h14l3 5H-10z" fill="#b8892f"/><path d="M-10-7h20c3 12 1 24-3 32h-14c-4-8-6-20-3-32z" transform="translate(0 -12) scale(.9)" fill="#7d1631" stroke="#b8892f"/><ellipse cx="0" cy="-17" rx="4" ry="8" fill="#ffe9a8" class="glowp"/></g></g>
         <text x="175" y="238" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" fill="#8a6420" id="placeShort"></text>
       </svg>
@@ -631,6 +690,8 @@ root.setProperty('--marble', `url("${ART.marble}")`);
 root.setProperty('--jaali', `url("${ART.jaali}")`);
 root.setProperty('--damask', `url("${ART.damask}")`);
 root.setProperty('--mandala', `url("${ART.mandala}")`);
+$('#prog i').style.backgroundImage = `url("${ART.heart}")`;
+$('#ehearts').innerHTML = Array.from({length: 9}, (_, i) => `<i class="ehrt" style="background-image:url('${i % 3 ? ART.heart : ART.heartg}');--s:${10 + i % 3 * 5}px;--t:${3.4 + i % 4 * .6}s;--d:${i * .45}s;--x:${(i % 2 ? 1 : -1) * (30 + i * 12)}px;--r:${(i % 2 ? 1 : -1) * 25}deg"></i>`).join('');
 $$('img[data-art]').forEach(i => i.src = ART[i.dataset.art]);
 
 /* Event scene illustrations */
@@ -713,6 +774,7 @@ function showVenue(i) {
   $('#mapLink').href = venue.mapsLink || dir;
   $$('#vtabs button').forEach((b, k) => b.classList.toggle('on', k === i));
   const r = $('.route'); r.style.animation = 'none'; r.getBoundingClientRect(); r.style.animation = '';
+  if (drove) drive();
 }
 if (C.venues.length > 1) $('#vtabs').innerHTML = C.venues.map((v, i) => `<button type="button" data-i="${i}">${v.label}</button>`).join('');
 else $('#vtabs').remove();
@@ -875,6 +937,18 @@ carousel($('#evCar'), $('#evDots'), 170, 3400);
   paint();
 })();
 
+/* ---------- letter-by-letter titles ---------- */
+$$('h2.title').forEach(h => { let i = 0; h.innerHTML = h.textContent.split(' ').map(w => `<span style="display:inline-block;white-space:nowrap">${[...w].map(c => `<span class="lt" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' '); });
+
+/* ---------- map car + sky lanterns ---------- */
+var drove = false;
+function drive() { const dv = $('#drive'); if (!dv || !dv.beginElement) return; $('#mover').setAttribute('opacity', 1); setTimeout(() => dv.beginElement(), 300); }
+function lantern(x, y) {
+  const l = document.createElement('i'); l.className = 'skyl';
+  l.style.cssText = `left:${x}px;top:${y}px;--t:${8 + Math.random() * 3}s;--x:${(Math.random() - .5) * 120}px`;
+  document.body.appendChild(l); setTimeout(() => l.remove(), 11500);
+}
+
 /* ---------- scroll reveal ---------- */
 let started = false, closeShower = false;
 const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -882,7 +956,8 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting && started) {
     [...e.target.querySelectorAll('.reveal')].forEach((b, k) => setTimeout(() => b.classList.add('in'), k * 90));
     e.target.classList.add('on');
-    if (e.target.id === 'close' && !closeShower) { closeShower = true; petals(); }
+    if (e.target.id === 'close' && !closeShower) { closeShower = true; petals(); for (let k = 0; k < 6; k++) setTimeout(() => lantern(innerWidth * (.12 + .76 * Math.random()), innerHeight + 20), k * 800); }
+    if (e.target.id === 'location' && !drove) { drove = true; drive(); }
   }
 }), { threshold: .12 });
 $$('section').forEach(s => io.observe(s));
@@ -901,6 +976,7 @@ tassel.addEventListener('pointerdown', e => { if (unrolled) return; y0 = e.clien
 tassel.addEventListener('pointermove', e => { if (y0 === null || unrolled) return; setP(Math.max(0, Math.min(1, (e.clientY - y0) / 300))); });
 tassel.addEventListener('pointerup', e => { if (y0 === null) return; const d = Math.abs(e.clientY - y0); y0 = null; if (d < 6 || P > .4) unroll(); else { setP(0); $('#finger').style.opacity = 1; } });
 function burst() {
+  setTimeout(() => { $('#wax').classList.add('on'); $('#scroll').classList.add('thud'); const w = $('#wax').getBoundingClientRect(); setTimeout(() => sparkle(w.left + w.width / 2, w.top + w.height / 2, 22, 2.4), 450); if (navigator.vibrate) navigator.vibrate(25); }, 500);
   { const r = $('#paper').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height * .55, 46, 3.4); }
   const box = $('#scroll'), cols = ['#f1cf85', '#b8862e', '#e05a76', '#fff', '#a3243f'];
   for (let i = 0; i < 30; i++) {
@@ -940,6 +1016,7 @@ function parallax() {
     lastY = y;
     corners.forEach((f, i) => f.style.transform = `translate3d(0,${(i % 2 ? 1 : -1) * ((y * .05) % 40)}px,0)`);
     lanterns.forEach((l, i) => l.style.transform = `rotate(${Math.sin(y / 130 + i * 1.7) * 7}deg)`);
+    $('#prog').style.width = Math.min(100, y / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100) + '%';
   }
   requestAnimationFrame(parallax);
 }
@@ -1119,7 +1196,7 @@ function openEnvelope() {
   if (opened || $('#loader')) return; opened = true;
   if (hasMusic) { audio.volume = 0; audio.play().then(() => { playing = true; setIcon(); fade(.55, 3500); }).catch(() => {}); }
   $('#hint').classList.remove('show');
-  $('#env').style.animation = 'none'; $('#env').classList.add('open'); $('#scene').classList.add('lit');
+  $('#ehearts').remove(); $('#env').style.animation = 'none'; $('#env').classList.add('open'); $('#scene').classList.add('lit');
   { const r = $('#env').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height * .3, 60, 3.6); setTimeout(() => sparkle(r.left + r.width / 2, r.top - 20, 40, 2.8), 900); }
   if (navigator.vibrate) navigator.vibrate([20, 60, 20]);
   setTimeout(() => $('#scene').classList.add('zoom'), 2300);
@@ -1130,7 +1207,7 @@ function openEnvelope() {
     jhalar(); $('#hero .frame').classList.add('lit');
     sizeSky(); startSky(); fireworkShow(isWeddingTime() ? 9 : 5); nextFw = performance.now() + 9000;
     $$('#hero .reveal').forEach((b, k) => setTimeout(() => b.classList.add('in'), k * 120));
-    typeName($('#name1'), first.name, () => typeName($('#name2'), second.name, () => $$('.name').forEach(n => n.classList.add('glint'))));
+    typeName($('#name1'), first.name, () => typeName($('#name2'), second.name, () => $$('.name').forEach(n => n.classList.add('foil'))));
     $$('section').forEach(s => { io.unobserve(s); io.observe(s); });
   }, 2900);
   setTimeout(() => { $('#opener').style.opacity = 0; setTimeout(() => $('#opener').remove(), 950); }, 3000);
