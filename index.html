@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Urooj &amp; Fiza · Nikah Invitation</title>
+<title>Urooj weds Fiza Invitation</title>
 <meta name="description" content="You are cordially invited to the Nikah of Urooj Shaikh &amp; Fiza Shaikh · Saturday, 9 January 2027.">
 <!-- Link preview (WhatsApp, Instagram, Facebook, Telegram, X). Site ka address badle to yeh URLs bhi badalna. -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Urooj &amp; Fiza">
-<meta property="og:title" content="Urooj &amp; Fiza · Nikah Invitation 💍">
+<meta property="og:site_name" content="Urooj weds Fiza">
+<meta property="og:title" content="Urooj weds Fiza Invitation 💍">
 <meta property="og:description" content="You are cordially invited to the Nikah of Urooj Shaikh &amp; Fiza Shaikh · Saturday, 9 January 2027. Tap to open your invitation.">
 <meta property="og:url" content="https://urooj-weds-fiza-r5a2.vercel.app/">
-<meta property="og:image" content="https://urooj-weds-fiza-r5a2.vercel.app/images/share.jpg?v=1">
-<meta property="og:image:secure_url" content="https://urooj-weds-fiza-r5a2.vercel.app/images/share.jpg?v=1">
+<meta property="og:image" content="https://urooj-weds-fiza-r5a2.vercel.app/images/share.jpg?v=2">
+<meta property="og:image:secure_url" content="https://urooj-weds-fiza-r5a2.vercel.app/images/share.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Urooj &amp; Fiza Nikah invitation · 9 January 2027">
+<meta property="og:image:alt" content="Urooj weds Fiza Invitation · 9 January 2027">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Urooj &amp; Fiza · Nikah Invitation 💍">
+<meta name="twitter:title" content="Urooj weds Fiza Invitation 💍">
 <meta name="twitter:description" content="Saturday, 9 January 2027 · Tap to open your invitation.">
-<meta name="twitter:image" content="https://urooj-weds-fiza-r5a2.vercel.app/images/share.jpg?v=1">
+<meta name="twitter:image" content="https://urooj-weds-fiza-r5a2.vercel.app/images/share.jpg?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7d1631">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -748,7 +748,7 @@ const TEXT = {
   familiesHtml: C.familiesHtml
 };
 $$('[data-t]').forEach(el => { const v = TEXT[el.dataset.t]; if (v != null) el.innerHTML = v; });
-document.title = (C.coupleShort.replace(/&amp;/g, '&')) + ' · ' + C.inviteTitle;
+document.title = `${C.groom.name.split(' ')[0]} weds ${C.bride.name.split(' ')[0]} Invitation`;
 if (!C.bismillah) $('#bism').remove();
 if (C.rsvp.phone) $('#rsvp').innerHTML = `${C.rsvp.label} <a href="tel:${C.rsvp.phone.replace(/\s/g, '')}" style="color:var(--em);font-weight:700">${C.rsvp.phone}</a>`;
 else $('#rsvp').remove();
