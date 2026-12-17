@@ -74,10 +74,24 @@ section:not(.vis) *{animation-play-state:paused!important}
 /* ---------- hero ---------- */
 #hero{height:100svh;min-height:560px;overflow:hidden}
 .frame{position:absolute;inset:3.2vh 5vw;border:1.5px solid var(--gold);border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 0 0 4px rgba(250,246,236,.8),0 0 0 5px rgba(184,137,47,.6);background:radial-gradient(circle at 50% 30%,#12755e,var(--em) 50%,var(--em2))}
-.frame .photo{position:absolute;inset:-6%;background:var(--hero) center 20%/cover;animation:zoom 22s ease-in-out infinite alternate}
-@keyframes zoom{to{transform:scale(1.14)}}
+.frame .photo-bg{position:absolute;inset:-8%;background:var(--herobg) center/cover;opacity:0;transition:opacity 1.6s;animation:zoom 26s ease-in-out infinite alternate-reverse}
+.frame .photo{position:absolute;left:0;right:0;top:0;aspect-ratio:var(--ha,1199/1312);max-height:none;background:var(--hero) center top/cover;transform-origin:50% 32%;animation:zoom 22s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%);clip-path:circle(0% at 50% 30%);transition:clip-path 2.6s cubic-bezier(.5,0,.2,1)}
+.frame.lit .photo{clip-path:circle(150% at 50% 30%)}
+.frame.lit .photo-bg{opacity:1}
+@keyframes zoom{to{transform:scale(1.12)}}
+.frame .shine{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,236,190,.0) 42%,rgba(255,240,205,.38) 50%,rgba(255,236,190,0) 58%,transparent 62%);transform:translateX(-130%);animation:shine 7s ease-in-out 3s infinite;mix-blend-mode:screen}
+@keyframes shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+.frame .gild{position:absolute;inset:9px;z-index:1;pointer-events:none;border-radius:999px 999px 12px 12px;border:1.5px solid rgba(232,200,119,.85);box-shadow:0 0 12px rgba(232,200,119,.35),inset 0 0 14px rgba(232,200,119,.25)}
+.frame .gild:after{content:"";position:absolute;inset:5px;border-radius:inherit;border:2px dotted rgba(246,223,160,.8);animation:gild 3s ease-in-out infinite}
+@keyframes gild{50%{border-color:rgba(255,246,214,1);filter:drop-shadow(0 0 4px #ffd98a)}}
+.jhalar{position:absolute;inset:0;z-index:1;pointer-events:none}
+.jhalar i{position:absolute;top:0;width:6px;margin-left:-3px;transform-origin:50% 0;animation:jsway 4s ease-in-out infinite alternate;background:radial-gradient(circle,#fffaf0 0 1.6px,#f0d48a 2.1px,#a87a24 2.7px,transparent 3px) 0 0/6px 7px repeat-y;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
+.jhalar i:after{content:"";position:absolute;left:50%;bottom:-11px;width:9px;height:13px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 35% 30%,#fff4d0,#e8c877 45%,#9a6c1c);box-shadow:0 0 6px rgba(255,217,138,.8);animation:jglow 2.6s ease-in-out infinite}
+.jhalar i.r:after{background:radial-gradient(circle at 35% 30%,#ffd0d0,#c8243a 50%,#6e0f1c);box-shadow:0 0 6px rgba(230,60,80,.7)}
+@keyframes jsway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes jglow{50%{box-shadow:0 0 12px #ffe3a0,0 0 2px #fff}}
 .frame .pattern{position:absolute;inset:0;background:var(--jaali) center/70px;opacity:.12}
-.frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,18,10,.28) 0,rgba(28,18,10,0) 22%,rgba(28,18,10,.5) 44%,rgba(24,15,8,.82) 78%,rgba(24,15,8,.9) 100%)}
+.frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,12,8,.32) 0,rgba(28,12,8,0) 16%,rgba(28,12,8,0) 34%,rgba(30,12,8,.55) 50%,rgba(24,10,6,.84) 74%,rgba(20,8,5,.92) 100%)}
 .hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:7vh 12vw 9vh;gap:.6vh}
 .medal{width:min(14vh,34vw);filter:drop-shadow(0 2px 6px #000b)}
 .tag{font-size:clamp(11px,1.7vh,14px);letter-spacing:.16em;text-transform:uppercase;color:#e9cf9a;text-shadow:0 1px 6px #0009}
@@ -260,7 +274,7 @@ h2.title.in:after{transform:scaleX(1)}
   <div class="lantern" style="right:4vw"><svg width="24" height="68" viewBox="0 0 34 110"><use href="#lan"/></svg></div>
 
   <!-- 1. Hero -->
-  <section id="hero"><div class="frame"><div class="pattern"></div><div class="photo"></div><canvas id="sky"></canvas>
+  <section id="hero"><div class="frame"><div class="pattern"></div><div class="photo-bg"></div><div class="photo"></div><div class="shine"></div><canvas id="sky"></canvas><div class="jhalar" id="jhalar"></div><div class="gild"></div>
     <div class="hero-in">
       <img class="medal" data-art="medal">
       <div class="bism reveal" id="bism" data-t="bismillah" lang="ar" dir="rtl"></div>
@@ -401,8 +415,9 @@ const CONFIG = {
   ],
   dressCode: '',                            // jaise 'Dress code: Pastels' — khali = nahi dikhega
 
-  // Abhi illustrations lagi hain. Tasveer badlo to ?v= ka number badha dena (browser cache). Asli photos aayein to bas path badal do (jaise 'images/hero.jpg').
-  heroPhoto: 'images/hero.svg?v=2',
+  // Tasveer badlo to ?v= ka number badha dena (browser cache). heroBlur = peeche ka dhundhla background.
+  heroPhoto: 'images/hero.webp?v=3',
+  heroBlur: 'images/hero-bg.jpg?v=3',
   medallionStyle: 'crescent',               // 'crescent' (chaand-sitara) ya 'om'
   medallion: '',                            // apni image ho to path do (transparent PNG) — yeh style se upar maana jayega
   music: 'music/song.mp3',                  // na ho to music button chhup jayega
@@ -504,8 +519,25 @@ if (C.verse && C.verse.arabic) {
 
 /* hero photo (falls back to the emerald pattern if missing) */
 const heroImg = new Image();
-heroImg.onload = () => root.setProperty('--hero', `url("${C.heroPhoto}")`);
+heroImg.onload = () => {
+  root.setProperty('--hero', `url("${C.heroPhoto}")`);
+  root.setProperty('--ha', heroImg.naturalWidth + '/' + heroImg.naturalHeight);
+  root.setProperty('--herobg', `url("${C.heroBlur || C.heroPhoto}")`);
+};
 heroImg.src = C.heroPhoto;
+
+/* hero jhalar: pearl strings hanging along the arch */
+function jhalar() {
+  const f = $('#hero .frame'), W = f.clientWidth, R = W / 2, n = Math.max(9, Math.round(W / 26));
+  let h = '';
+  for (let k = 1; k < n; k++) {
+    const x = W * k / n, top = R - Math.sqrt(Math.max(0, R * R - (x - R) * (x - R)));
+    const len = 14 + (k % 2 ? 14 : 0) + (k % 4 === 2 ? 8 : 0);
+    h += `<i class="${k % 2 ? '' : 'r'}" style="left:${x}px;top:${top + 8}px;height:${len}px;animation-delay:${-k * .53}s;animation-duration:${3.4 + (k % 3) * .6}s"></i>`;
+  }
+  $('#jhalar').innerHTML = h;
+}
+addEventListener('resize', jhalar);
 
 /* calendar + maps */
 const addrOf = v => `${v.name}, ${v.address}`;
@@ -848,6 +880,7 @@ function openEnvelope() {
     $('#app').classList.add('on'); if (hasMusic) $('#music').classList.add('on');
     document.body.classList.remove('lock'); scrollTo(0, 0); started = true;
     petals(); requestAnimationFrame(parallax);
+    jhalar(); $('#hero .frame').classList.add('lit');
     sizeSky(); startSky(); fireworkShow(isWeddingTime() ? 9 : 5); nextFw = performance.now() + 9000;
     $$('#hero .reveal').forEach((b, k) => setTimeout(() => b.classList.add('in'), k * 120));
     typeName($('#name1'), first.name, () => typeName($('#name2'), second.name, () => $$('.name').forEach(n => n.classList.add('glint'))));
